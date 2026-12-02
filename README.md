@@ -47,7 +47,7 @@ message_response = client.messages.send(
     content="REPLACE_ME",
     from_number="REPLACE_ME",
 )
-print(message_response.seat_id)
+print(message_response.reaction_target_guid)
 ```
 
 While you can provide an `api_key` keyword argument,
@@ -76,7 +76,7 @@ async def main() -> None:
         content="REPLACE_ME",
         from_number="REPLACE_ME",
     )
-    print(message_response.seat_id)
+    print(message_response.reaction_target_guid)
 
 
 asyncio.run(main())
@@ -117,7 +117,7 @@ async def main() -> None:
             content="REPLACE_ME",
             from_number="REPLACE_ME",
         )
-        print(message_response.seat_id)
+        print(message_response.reaction_target_guid)
 
 
 asyncio.run(main())
@@ -297,7 +297,7 @@ response = client.messages.with_raw_response.send(
 print(response.headers.get('X-My-Header'))
 
 message = response.parse()  # get the object that `messages.send()` would have returned
-print(message.seat_id)
+print(message.reaction_target_guid)
 ```
 
 These methods return an [`APIResponse`](https://github.com/sendblue-api/sendblue-py/tree/main/src/sendblue_api/_response.py) object.

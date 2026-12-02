@@ -228,8 +228,8 @@ class MessageResponse(BaseModel):
     is_reaction: Optional[bool] = None
     """
     Present as true only for positively identified inbound reaction additions or
-    removals on supported V2 lines. The handle identifies the reaction event and
-    cannot be an inline-reply target. Absence does not establish replyability.
+    removals. The handle identifies the reaction event and cannot be an inline-reply
+    target. Absence does not establish replyability.
     """
 
     location: Optional[Location] = None
@@ -251,6 +251,30 @@ class MessageResponse(BaseModel):
 
     Unknown means authoritative lifecycle evidence is unavailable. Later native
     success can refine an earlier uncertain outcome.
+    """
+
+    reaction_removed: Optional[bool] = None
+    """False for an addition; true for a removal of the indicated reaction."""
+
+    reaction_target_guid: Optional[str] = None
+    """Apple's GUID of the message reacted to, not a Sendblue message_handle.
+
+    Present with the other structured reaction fields.
+    """
+
+    reaction_target_message_handle: Optional[str] = None
+    """Sendblue handle of the verified original in the same account and conversation.
+
+    Omitted when the original is unknown, ambiguous or out of scope.
+    """
+
+    reaction_target_part: Optional[int] = None
+    """Zero-based Apple part index of the target. Whole-message reactions use 0."""
+
+    reaction_type: Optional[str] = None
+    """
+    Standard reaction name (love, like, dislike, laugh, emphasize, question) or the
+    exact emoji.
     """
 
     reply_to: Optional[ReplyTo] = None
