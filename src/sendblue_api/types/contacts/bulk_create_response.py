@@ -1,6 +1,7 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 from typing import Dict, List, Optional
+from typing_extensions import Literal
 
 from pydantic import Field as FieldInfo
 
@@ -16,6 +17,12 @@ class Failure(BaseModel):
 
     error: str
     """Per-item failure message."""
+
+    code: Optional[Literal["INVALID_PHONE_NUMBER", "NO_SENDING_LINE"]] = None
+    """Compatibility alias for error_code."""
+
+    error_code: Optional[Literal["INVALID_PHONE_NUMBER", "NO_SENDING_LINE"]] = None
+    """Optional reason for an invalid number or missing sending line."""
 
 
 class BulkCreateResponse(BaseModel):
