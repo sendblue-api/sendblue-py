@@ -23,6 +23,7 @@ class WebhookDeleteParams(TypedDict, total=False):
         "call_completed",
         "inbound_call",
         "contact_profile",
+        "voice_memo_transcription",
         "contact_created",
     ]
     """Type of webhook to delete from"""

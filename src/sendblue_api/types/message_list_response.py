@@ -15,6 +15,7 @@ __all__ = [
     "DataProcessing",
     "DataReplyTo",
     "DataThreadOriginator",
+    "DataVoiceMemoTranscription",
     "Pagination",
 ]
 
@@ -88,6 +89,18 @@ class DataThreadOriginator(BaseModel):
 
     part: Optional[str] = None
     """Opaque Apple thread-originator part descriptor"""
+
+
+class DataVoiceMemoTranscription(BaseModel):
+    """Available for eligible inbound voice messages.
+
+    Delivery and playback do not wait for transcription. Absent for unsupported messages.
+    """
+
+    status: Literal["pending", "completed", "unavailable"]
+
+    text: Optional[str] = None
+    """The sender's words when completed, otherwise null."""
 
 
 class Data(BaseModel):
@@ -260,6 +273,13 @@ class Data(BaseModel):
 
     to_number: Optional[str] = None
     """Recipient phone number"""
+
+    voice_memo_transcription: Optional[DataVoiceMemoTranscription] = None
+    """Available for eligible inbound voice messages.
+
+    Delivery and playback do not wait for transcription. Absent for unsupported
+    messages.
+    """
 
     was_downgraded: Optional[bool] = None
     """Whether the message was downgraded from iMessage to SMS"""

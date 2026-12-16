@@ -8,7 +8,15 @@ from pydantic import Field as FieldInfo
 
 from .._models import BaseModel
 
-__all__ = ["MessageRetrieveResponse", "Data", "DataLocation", "DataProcessing", "DataReplyTo", "DataThreadOriginator"]
+__all__ = [
+    "MessageRetrieveResponse",
+    "Data",
+    "DataLocation",
+    "DataProcessing",
+    "DataReplyTo",
+    "DataThreadOriginator",
+    "DataVoiceMemoTranscription",
+]
 
 
 class DataLocation(BaseModel):
@@ -80,6 +88,18 @@ class DataThreadOriginator(BaseModel):
 
     part: Optional[str] = None
     """Opaque Apple thread-originator part descriptor"""
+
+
+class DataVoiceMemoTranscription(BaseModel):
+    """Available for eligible inbound voice messages.
+
+    Delivery and playback do not wait for transcription. Absent for unsupported messages.
+    """
+
+    status: Literal["pending", "completed", "unavailable"]
+
+    text: Optional[str] = None
+    """The sender's words when completed, otherwise null."""
 
 
 class Data(BaseModel):
@@ -252,6 +272,13 @@ class Data(BaseModel):
 
     to_number: Optional[str] = None
     """Recipient phone number"""
+
+    voice_memo_transcription: Optional[DataVoiceMemoTranscription] = None
+    """Available for eligible inbound voice messages.
+
+    Delivery and playback do not wait for transcription. Absent for unsupported
+    messages.
+    """
 
     was_downgraded: Optional[bool] = None
     """Whether the message was downgraded from iMessage to SMS"""

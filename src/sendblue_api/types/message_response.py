@@ -18,6 +18,7 @@ __all__ = [
     "Processing",
     "ReplyTo",
     "ThreadOriginator",
+    "VoiceMemoTranscription",
 ]
 
 
@@ -190,6 +191,18 @@ class ThreadOriginator(BaseModel):
     """Opaque Apple thread-originator part descriptor"""
 
 
+class VoiceMemoTranscription(BaseModel):
+    """Available for eligible inbound voice messages.
+
+    Delivery and playback do not wait for transcription. Absent for unsupported messages.
+    """
+
+    status: Literal["pending", "completed", "unavailable"]
+
+    text: Optional[str] = None
+    """The sender's words when completed, otherwise null."""
+
+
 class MessageResponse(BaseModel):
     account_email: Optional[str] = None
     """Email of the account that sent the message"""
@@ -329,3 +342,10 @@ class MessageResponse(BaseModel):
 
     thread_originator: Optional[ThreadOriginator] = None
     """Message that originated an iMessage inline-reply thread."""
+
+    voice_memo_transcription: Optional[VoiceMemoTranscription] = None
+    """Available for eligible inbound voice messages.
+
+    Delivery and playback do not wait for transcription. Absent for unsupported
+    messages.
+    """
