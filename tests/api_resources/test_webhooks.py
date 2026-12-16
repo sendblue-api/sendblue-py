@@ -90,6 +90,7 @@ class TestWebhooks:
                 "outbound": ["https://example.com"],
                 "receive": ["https://example.com"],
                 "typing_indicator": ["https://example.com"],
+                "voice_memo_transcription": ["https://example.com"],
             },
         )
         assert_matches_type(WebhookUpdateResponse, webhook, path=["response"])
@@ -265,6 +266,7 @@ class TestAsyncWebhooks:
                 "outbound": ["https://example.com"],
                 "receive": ["https://example.com"],
                 "typing_indicator": ["https://example.com"],
+                "voice_memo_transcription": ["https://example.com"],
             },
         )
         assert_matches_type(WebhookUpdateResponse, webhook, path=["response"])

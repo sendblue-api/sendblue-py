@@ -21,6 +21,7 @@ __all__ = [
     "WebhooksOutbound",
     "WebhooksReceive",
     "WebhooksTypingIndicator",
+    "WebhooksVoiceMemoTranscription",
 ]
 
 WebhooksCallCompleted: TypeAlias = Union[str, WebhookConfiguration]
@@ -42,6 +43,8 @@ WebhooksOutbound: TypeAlias = Union[str, WebhookConfiguration]
 WebhooksReceive: TypeAlias = Union[str, WebhookConfiguration]
 
 WebhooksTypingIndicator: TypeAlias = Union[str, WebhookConfiguration]
+
+WebhooksVoiceMemoTranscription: TypeAlias = Union[str, WebhookConfiguration]
 
 
 class Webhooks(BaseModel):
@@ -80,6 +83,13 @@ class Webhooks(BaseModel):
 
     typing_indicator: Optional[List[WebhooksTypingIndicator]] = None
     """Webhooks for typing indicator events"""
+
+    voice_memo_transcription: Optional[List[WebhooksVoiceMemoTranscription]] = None
+    """
+    Opt in to voice_memo_transcription.completed and
+    voice_memo_transcription.unavailable. Deduplicate by event_id. Each notification
+    includes message_handle and voice_memo_transcription.
+    """
 
 
 class WebhookUpdateResponse(BaseModel):
