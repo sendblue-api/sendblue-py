@@ -12,6 +12,8 @@ from sendblue_api import SendblueAPI, AsyncSendblueAPI
 from sendblue_api.types.v2 import (
     SeatListResponse,
     SeatCountResponse,
+    SeatCreateResponse,
+    SeatUpdateResponse,
     SeatRetrieveResponse,
 )
 
@@ -20,6 +22,55 @@ base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
 class TestSeats:
     parametrize = pytest.mark.parametrize("client", [False, True], indirect=True, ids=["loose", "strict"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_create(self, client: SendblueAPI) -> None:
+        seat = client.v2.seats.create(
+            email="rep@example.com",
+            idempotency_key="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert_matches_type(SeatCreateResponse, seat, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_create_with_all_params(self, client: SendblueAPI) -> None:
+        seat = client.v2.seats.create(
+            email="rep@example.com",
+            idempotency_key="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            forwarding_number="+12125550123",
+            role="member",
+            send_invitation=True,
+        )
+        assert_matches_type(SeatCreateResponse, seat, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_create(self, client: SendblueAPI) -> None:
+        response = client.v2.seats.with_raw_response.create(
+            email="rep@example.com",
+            idempotency_key="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        seat = response.parse()
+        assert_matches_type(SeatCreateResponse, seat, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_create(self, client: SendblueAPI) -> None:
+        with client.v2.seats.with_streaming_response.create(
+            email="rep@example.com",
+            idempotency_key="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            seat = response.parse()
+            assert_matches_type(SeatCreateResponse, seat, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -61,6 +112,56 @@ class TestSeats:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `seat_id` but received ''"):
             client.v2.seats.with_raw_response.retrieve(
                 "",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_update(self, client: SendblueAPI) -> None:
+        seat = client.v2.seats.update(
+            seat_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            forwarding_number="+12125550124",
+            idempotency_key="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert_matches_type(SeatUpdateResponse, seat, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_update(self, client: SendblueAPI) -> None:
+        response = client.v2.seats.with_raw_response.update(
+            seat_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            forwarding_number="+12125550124",
+            idempotency_key="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        seat = response.parse()
+        assert_matches_type(SeatUpdateResponse, seat, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_update(self, client: SendblueAPI) -> None:
+        with client.v2.seats.with_streaming_response.update(
+            seat_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            forwarding_number="+12125550124",
+            idempotency_key="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            seat = response.parse()
+            assert_matches_type(SeatUpdateResponse, seat, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_update(self, client: SendblueAPI) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `seat_id` but received ''"):
+            client.v2.seats.with_raw_response.update(
+                seat_id="",
+                forwarding_number="+12125550124",
+                idempotency_key="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -145,6 +246,55 @@ class TestAsyncSeats:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    async def test_method_create(self, async_client: AsyncSendblueAPI) -> None:
+        seat = await async_client.v2.seats.create(
+            email="rep@example.com",
+            idempotency_key="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert_matches_type(SeatCreateResponse, seat, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_create_with_all_params(self, async_client: AsyncSendblueAPI) -> None:
+        seat = await async_client.v2.seats.create(
+            email="rep@example.com",
+            idempotency_key="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            forwarding_number="+12125550123",
+            role="member",
+            send_invitation=True,
+        )
+        assert_matches_type(SeatCreateResponse, seat, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_create(self, async_client: AsyncSendblueAPI) -> None:
+        response = await async_client.v2.seats.with_raw_response.create(
+            email="rep@example.com",
+            idempotency_key="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        seat = await response.parse()
+        assert_matches_type(SeatCreateResponse, seat, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_create(self, async_client: AsyncSendblueAPI) -> None:
+        async with async_client.v2.seats.with_streaming_response.create(
+            email="rep@example.com",
+            idempotency_key="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            seat = await response.parse()
+            assert_matches_type(SeatCreateResponse, seat, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     async def test_method_retrieve(self, async_client: AsyncSendblueAPI) -> None:
         seat = await async_client.v2.seats.retrieve(
             "seat_id",
@@ -183,6 +333,56 @@ class TestAsyncSeats:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `seat_id` but received ''"):
             await async_client.v2.seats.with_raw_response.retrieve(
                 "",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_update(self, async_client: AsyncSendblueAPI) -> None:
+        seat = await async_client.v2.seats.update(
+            seat_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            forwarding_number="+12125550124",
+            idempotency_key="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert_matches_type(SeatUpdateResponse, seat, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_update(self, async_client: AsyncSendblueAPI) -> None:
+        response = await async_client.v2.seats.with_raw_response.update(
+            seat_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            forwarding_number="+12125550124",
+            idempotency_key="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        seat = await response.parse()
+        assert_matches_type(SeatUpdateResponse, seat, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_update(self, async_client: AsyncSendblueAPI) -> None:
+        async with async_client.v2.seats.with_streaming_response.update(
+            seat_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            forwarding_number="+12125550124",
+            idempotency_key="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            seat = await response.parse()
+            assert_matches_type(SeatUpdateResponse, seat, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_update(self, async_client: AsyncSendblueAPI) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `seat_id` but received ''"):
+            await async_client.v2.seats.with_raw_response.update(
+                seat_id="",
+                forwarding_number="+12125550124",
+                idempotency_key="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
