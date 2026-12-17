@@ -40,8 +40,9 @@ class V2Resource(SyncAPIResource):
 
     @cached_property
     def seats(self) -> SeatsResource:
-        """
-        Operations for retrieving seats (users) on the account, used for attribution via `seat_id`
+        """Look up teammates for message attribution.
+
+        Enabled companies can create members and manage individual call forwarding.
         """
         return SeatsResource(self._client)
 
@@ -78,8 +79,9 @@ class AsyncV2Resource(AsyncAPIResource):
 
     @cached_property
     def seats(self) -> AsyncSeatsResource:
-        """
-        Operations for retrieving seats (users) on the account, used for attribution via `seat_id`
+        """Look up teammates for message attribution.
+
+        Enabled companies can create members and manage individual call forwarding.
         """
         return AsyncSeatsResource(self._client)
 
@@ -119,8 +121,9 @@ class V2ResourceWithRawResponse:
 
     @cached_property
     def seats(self) -> SeatsResourceWithRawResponse:
-        """
-        Operations for retrieving seats (users) on the account, used for attribution via `seat_id`
+        """Look up teammates for message attribution.
+
+        Enabled companies can create members and manage individual call forwarding.
         """
         return SeatsResourceWithRawResponse(self._v2.seats)
 
@@ -141,8 +144,9 @@ class AsyncV2ResourceWithRawResponse:
 
     @cached_property
     def seats(self) -> AsyncSeatsResourceWithRawResponse:
-        """
-        Operations for retrieving seats (users) on the account, used for attribution via `seat_id`
+        """Look up teammates for message attribution.
+
+        Enabled companies can create members and manage individual call forwarding.
         """
         return AsyncSeatsResourceWithRawResponse(self._v2.seats)
 
@@ -163,8 +167,9 @@ class V2ResourceWithStreamingResponse:
 
     @cached_property
     def seats(self) -> SeatsResourceWithStreamingResponse:
-        """
-        Operations for retrieving seats (users) on the account, used for attribution via `seat_id`
+        """Look up teammates for message attribution.
+
+        Enabled companies can create members and manage individual call forwarding.
         """
         return SeatsResourceWithStreamingResponse(self._v2.seats)
 
@@ -185,8 +190,9 @@ class AsyncV2ResourceWithStreamingResponse:
 
     @cached_property
     def seats(self) -> AsyncSeatsResourceWithStreamingResponse:
-        """
-        Operations for retrieving seats (users) on the account, used for attribution via `seat_id`
+        """Look up teammates for message attribution.
+
+        Enabled companies can create members and manage individual call forwarding.
         """
         return AsyncSeatsResourceWithStreamingResponse(self._v2.seats)
 

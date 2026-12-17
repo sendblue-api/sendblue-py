@@ -204,12 +204,20 @@ Methods:
 Types:
 
 ```python
-from sendblue_api.types.v2 import SeatRetrieveResponse, SeatListResponse, SeatCountResponse
+from sendblue_api.types.v2 import (
+    SeatCreateResponse,
+    SeatRetrieveResponse,
+    SeatUpdateResponse,
+    SeatListResponse,
+    SeatCountResponse,
+)
 ```
 
 Methods:
 
+- <code title="post /api/v2/seats">client.v2.seats.<a href="./src/sendblue_api/resources/v2/seats.py">create</a>(\*\*<a href="src/sendblue_api/types/v2/seat_create_params.py">params</a>) -> <a href="./src/sendblue_api/types/v2/seat_create_response.py">SeatCreateResponse</a></code>
 - <code title="get /api/v2/seats/{seat_id}">client.v2.seats.<a href="./src/sendblue_api/resources/v2/seats.py">retrieve</a>(seat_id) -> <a href="./src/sendblue_api/types/v2/seat_retrieve_response.py">SeatRetrieveResponse</a></code>
+- <code title="patch /api/v2/seats/{seat_id}">client.v2.seats.<a href="./src/sendblue_api/resources/v2/seats.py">update</a>(seat_id, \*\*<a href="src/sendblue_api/types/v2/seat_update_params.py">params</a>) -> <a href="./src/sendblue_api/types/v2/seat_update_response.py">SeatUpdateResponse</a></code>
 - <code title="get /api/v2/seats">client.v2.seats.<a href="./src/sendblue_api/resources/v2/seats.py">list</a>(\*\*<a href="src/sendblue_api/types/v2/seat_list_params.py">params</a>) -> <a href="./src/sendblue_api/types/v2/seat_list_response.py">SeatListResponse</a></code>
 - <code title="get /api/v2/seats/count">client.v2.seats.<a href="./src/sendblue_api/resources/v2/seats.py">count</a>(\*\*<a href="src/sendblue_api/types/v2/seat_count_params.py">params</a>) -> <a href="./src/sendblue_api/types/v2/seat_count_response.py">SeatCountResponse</a></code>
 
