@@ -1,7 +1,7 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 from typing import List, Union, Optional
-from typing_extensions import TypeAlias
+from typing_extensions import Literal, TypeAlias
 
 from pydantic import Field as FieldInfo
 
@@ -21,6 +21,7 @@ __all__ = [
     "WebhooksOutbound",
     "WebhooksReceive",
     "WebhooksTypingIndicator",
+    "WebhooksVerify",
     "WebhooksVoiceMemoTranscription",
 ]
 
@@ -44,6 +45,8 @@ WebhooksReceive: TypeAlias = Union[str, WebhookConfiguration]
 
 WebhooksTypingIndicator: TypeAlias = Union[str, WebhookConfiguration]
 
+WebhooksVerify: TypeAlias = Union[str, WebhookConfiguration]
+
 WebhooksVoiceMemoTranscription: TypeAlias = Union[str, WebhookConfiguration]
 
 
@@ -64,7 +67,7 @@ class Webhooks(BaseModel):
     """Webhooks for durable contact-profile publication completion and failure events"""
 
     global_secret: Optional[str] = FieldInfo(alias="globalSecret", default=None)
-    """Global secret applied to all webhooks"""
+    """Signing fallback when a destination has no secret"""
 
     inbound_call: Optional[List[WebhooksInboundCall]] = None
     """Webhooks for inbound call events"""
@@ -81,8 +84,24 @@ class Webhooks(BaseModel):
     receive: Optional[List[WebhooksReceive]] = None
     """Webhooks for inbound message events"""
 
+    secret: Optional[str] = None
+    """
+    Legacy account signing key used when neither the destination nor globalSecret
+    supplies a key. Preserve this value exactly on replacement.
+    """
+
+    signing_mode: Optional[Literal["legacy", "raw_body_sha256"]] = FieldInfo(alias="signingMode", default=None)
+    """Account-wide signing format. Omission preserves the existing mode."""
+
     typing_indicator: Optional[List[WebhooksTypingIndicator]] = None
     """Webhooks for typing indicator events"""
+
+    verify: Optional[List[WebhooksVerify]] = None
+    """One public HTTPS URL for Sendblue Verify events.
+
+    The server issues the signing secret for a new URL, keeps it for the same URL
+    and ignores any caller-supplied secret.
+    """
 
     voice_memo_transcription: Optional[List[WebhooksVoiceMemoTranscription]] = None
     """
@@ -94,6 +113,13 @@ class Webhooks(BaseModel):
 
 class WebhookUpdateResponse(BaseModel):
     message: Optional[str] = None
+
+    raw_body_signing_available: Optional[bool] = FieldInfo(alias="rawBodySigningAvailable", default=None)
+
+    raw_body_signing_self_service: Optional[bool] = FieldInfo(alias="rawBodySigningSelfService", default=None)
+
+    revision: Optional[str] = None
+    """Webhook revision after this update."""
 
     status: Optional[str] = None
 

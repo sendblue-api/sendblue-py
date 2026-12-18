@@ -89,9 +89,14 @@ class TestWebhooks:
                 "line_blocked": ["https://example.com"],
                 "outbound": ["https://example.com"],
                 "receive": ["https://example.com"],
+                "secret": "secret",
+                "signing_mode": "legacy",
                 "typing_indicator": ["https://example.com"],
+                "verify": ["https://example.com"],
                 "voice_memo_transcription": ["https://example.com"],
             },
+            confirmed_signing_mode="legacy",
+            expected_revision="210b9798eb53baa4e69d31c1071cf03d212b8ad0ca30cf321e0ea82e120aac26",
         )
         assert_matches_type(WebhookUpdateResponse, webhook, path=["response"])
 
@@ -265,9 +270,14 @@ class TestAsyncWebhooks:
                 "line_blocked": ["https://example.com"],
                 "outbound": ["https://example.com"],
                 "receive": ["https://example.com"],
+                "secret": "secret",
+                "signing_mode": "legacy",
                 "typing_indicator": ["https://example.com"],
+                "verify": ["https://example.com"],
                 "voice_memo_transcription": ["https://example.com"],
             },
+            confirmed_signing_mode="legacy",
+            expected_revision="210b9798eb53baa4e69d31c1071cf03d212b8ad0ca30cf321e0ea82e120aac26",
         )
         assert_matches_type(WebhookUpdateResponse, webhook, path=["response"])
 

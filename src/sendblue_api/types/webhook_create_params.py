@@ -31,6 +31,7 @@ class WebhookCreateParams(TypedDict, total=False):
         "contact_profile",
         "voice_memo_transcription",
         "contact_created",
+        "verify",
     ]
     """Type of webhook to add"""
 
