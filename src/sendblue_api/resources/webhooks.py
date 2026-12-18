@@ -65,6 +65,7 @@ class WebhooksResource(SyncAPIResource):
             "contact_profile",
             "voice_memo_transcription",
             "contact_created",
+            "verify",
         ]
         | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -118,6 +119,8 @@ class WebhooksResource(SyncAPIResource):
         self,
         *,
         webhooks: webhook_update_params.Webhooks,
+        confirmed_signing_mode: Literal["legacy", "raw_body_sha256"] | Omit = omit,
+        expected_revision: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -125,11 +128,22 @@ class WebhooksResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WebhookUpdateResponse:
-        """Replace all webhooks for the account.
-
-        This overwrites existing webhooks.
+        """
+        Without expectedRevision, replace all subscriptions including omitted types.
+        Self-service mode changes require an unrestricted live credential, the revision
+        from GET and a matching confirmedSigningMode. Leave the mode unchanged on edits.
+        Keep all intended subscriptions and signing keys, including any legacy account
+        secret returned by GET. Omitting a fallback key can leave destinations unsigned.
+        With expectedRevision, reject stale edits and retain unrecognized stored fields.
+        A Verify-only update preserves other subscriptions.
 
         Args:
+          confirmed_signing_mode: For a deliberate self-service switch only. Requires expectedRevision and the
+              same webhooks.signingMode. New self-service raw activations require a global
+              signing key.
+
+          expected_revision: Optional webhook revision from GET. Omit for unconditional replacement.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -140,7 +154,14 @@ class WebhooksResource(SyncAPIResource):
         """
         return self._put(
             "/api/account/webhooks",
-            body=maybe_transform({"webhooks": webhooks}, webhook_update_params.WebhookUpdateParams),
+            body=maybe_transform(
+                {
+                    "webhooks": webhooks,
+                    "confirmed_signing_mode": confirmed_signing_mode,
+                    "expected_revision": expected_revision,
+                },
+                webhook_update_params.WebhookUpdateParams,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -187,6 +208,7 @@ class WebhooksResource(SyncAPIResource):
             "contact_profile",
             "voice_memo_transcription",
             "contact_created",
+            "verify",
         ]
         | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -270,6 +292,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
             "contact_profile",
             "voice_memo_transcription",
             "contact_created",
+            "verify",
         ]
         | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -323,6 +346,8 @@ class AsyncWebhooksResource(AsyncAPIResource):
         self,
         *,
         webhooks: webhook_update_params.Webhooks,
+        confirmed_signing_mode: Literal["legacy", "raw_body_sha256"] | Omit = omit,
+        expected_revision: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -330,11 +355,22 @@ class AsyncWebhooksResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WebhookUpdateResponse:
-        """Replace all webhooks for the account.
-
-        This overwrites existing webhooks.
+        """
+        Without expectedRevision, replace all subscriptions including omitted types.
+        Self-service mode changes require an unrestricted live credential, the revision
+        from GET and a matching confirmedSigningMode. Leave the mode unchanged on edits.
+        Keep all intended subscriptions and signing keys, including any legacy account
+        secret returned by GET. Omitting a fallback key can leave destinations unsigned.
+        With expectedRevision, reject stale edits and retain unrecognized stored fields.
+        A Verify-only update preserves other subscriptions.
 
         Args:
+          confirmed_signing_mode: For a deliberate self-service switch only. Requires expectedRevision and the
+              same webhooks.signingMode. New self-service raw activations require a global
+              signing key.
+
+          expected_revision: Optional webhook revision from GET. Omit for unconditional replacement.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -345,7 +381,14 @@ class AsyncWebhooksResource(AsyncAPIResource):
         """
         return await self._put(
             "/api/account/webhooks",
-            body=await async_maybe_transform({"webhooks": webhooks}, webhook_update_params.WebhookUpdateParams),
+            body=await async_maybe_transform(
+                {
+                    "webhooks": webhooks,
+                    "confirmed_signing_mode": confirmed_signing_mode,
+                    "expected_revision": expected_revision,
+                },
+                webhook_update_params.WebhookUpdateParams,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -392,6 +435,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
             "contact_profile",
             "voice_memo_transcription",
             "contact_created",
+            "verify",
         ]
         | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.

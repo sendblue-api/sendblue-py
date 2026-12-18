@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import Union
-from typing_extensions import Required, Annotated, TypeAlias, TypedDict
+from typing_extensions import Literal, Required, Annotated, TypeAlias, TypedDict
 
 from .._types import SequenceNotStr
 from .._utils import PropertyInfo
@@ -22,12 +22,23 @@ __all__ = [
     "WebhooksOutbound",
     "WebhooksReceive",
     "WebhooksTypingIndicator",
+    "WebhooksVerify",
     "WebhooksVoiceMemoTranscription",
 ]
 
 
 class WebhookUpdateParams(TypedDict, total=False):
     webhooks: Required[Webhooks]
+
+    confirmed_signing_mode: Annotated[Literal["legacy", "raw_body_sha256"], PropertyInfo(alias="confirmedSigningMode")]
+    """For a deliberate self-service switch only.
+
+    Requires expectedRevision and the same webhooks.signingMode. New self-service
+    raw activations require a global signing key.
+    """
+
+    expected_revision: Annotated[str, PropertyInfo(alias="expectedRevision")]
+    """Optional webhook revision from GET. Omit for unconditional replacement."""
 
 
 WebhooksCallCompleted: TypeAlias = Union[str, WebhookConfigurationParam]
@@ -50,6 +61,8 @@ WebhooksReceive: TypeAlias = Union[str, WebhookConfigurationParam]
 
 WebhooksTypingIndicator: TypeAlias = Union[str, WebhookConfigurationParam]
 
+WebhooksVerify: TypeAlias = Union[str, WebhookConfigurationParam]
+
 WebhooksVoiceMemoTranscription: TypeAlias = Union[str, WebhookConfigurationParam]
 
 
@@ -70,7 +83,7 @@ class Webhooks(TypedDict, total=False):
     """Webhooks for durable contact-profile publication completion and failure events"""
 
     global_secret: Annotated[str, PropertyInfo(alias="globalSecret")]
-    """Global secret applied to all webhooks"""
+    """Signing fallback when a destination has no secret"""
 
     inbound_call: SequenceNotStr[WebhooksInboundCall]
     """Webhooks for inbound call events"""
@@ -87,8 +100,24 @@ class Webhooks(TypedDict, total=False):
     receive: SequenceNotStr[WebhooksReceive]
     """Webhooks for inbound message events"""
 
+    secret: str
+    """
+    Legacy account signing key used when neither the destination nor globalSecret
+    supplies a key. Preserve this value exactly on replacement.
+    """
+
+    signing_mode: Annotated[Literal["legacy", "raw_body_sha256"], PropertyInfo(alias="signingMode")]
+    """Account-wide signing format. Omission preserves the existing mode."""
+
     typing_indicator: SequenceNotStr[WebhooksTypingIndicator]
     """Webhooks for typing indicator events"""
+
+    verify: SequenceNotStr[WebhooksVerify]
+    """One public HTTPS URL for Sendblue Verify events.
+
+    The server issues the signing secret for a new URL, keeps it for the same URL
+    and ignores any caller-supplied secret.
+    """
 
     voice_memo_transcription: SequenceNotStr[WebhooksVoiceMemoTranscription]
     """
