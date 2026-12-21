@@ -71,11 +71,17 @@ Methods:
 Types:
 
 ```python
-from sendblue_api.types import LookupLookupNumberResponse
+from sendblue_api.types import (
+    LookupCheckCapabilitiesResponse,
+    LookupCheckRcsAvailabilityResponse,
+    LookupLookupNumberResponse,
+)
 ```
 
 Methods:
 
+- <code title="get /api/check-capabilities">client.lookups.<a href="./src/sendblue_api/resources/lookups.py">check_capabilities</a>(\*\*<a href="src/sendblue_api/types/lookup_check_capabilities_params.py">params</a>) -> <a href="./src/sendblue_api/types/lookup_check_capabilities_response.py">LookupCheckCapabilitiesResponse</a></code>
+- <code title="get /api/check-rcs-availability">client.lookups.<a href="./src/sendblue_api/resources/lookups.py">check_rcs_availability</a>(\*\*<a href="src/sendblue_api/types/lookup_check_rcs_availability_params.py">params</a>) -> <a href="./src/sendblue_api/types/lookup_check_rcs_availability_response.py">LookupCheckRcsAvailabilityResponse</a></code>
 - <code title="get /api/evaluate-service">client.lookups.<a href="./src/sendblue_api/resources/lookups.py">lookup_number</a>(\*\*<a href="src/sendblue_api/types/lookup_lookup_number_params.py">params</a>) -> <a href="./src/sendblue_api/types/lookup_lookup_number_response.py">LookupLookupNumberResponse</a></code>
 
 # TypingIndicators
