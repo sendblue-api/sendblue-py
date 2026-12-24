@@ -1,4 +1,4 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 __title__ = "sendblue_api"
-__version__ = "1.36.7"  # x-release-please-version
+__version__ = "1.36.8"  # x-release-please-version
