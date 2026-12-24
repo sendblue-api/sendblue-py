@@ -51,9 +51,11 @@ class SendCarouselResource(SyncAPIResource):
         *,
         from_number: str,
         media_urls: SequenceNotStr[str],
-        number: str,
         content: str | Omit = omit,
+        group_id: str | Omit = omit,
         metadata: object | Omit = omit,
+        number: str | Omit = omit,
+        numbers: SequenceNotStr[str] | Omit = omit,
         reply_to: send_carousel_send_params.ReplyTo | Omit = omit,
         seat_id: str | Omit = omit,
         send_style: Literal[
@@ -82,22 +84,31 @@ class SendCarouselResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SendCarouselSendResponse:
-        """Send a carousel of images to a single recipient.
-
-        Requires a V2 (Mac Mini) line.
-        The carousel must contain between 2 and 20 HTTPS image URLs. For sending a
-        single image, use `/api/send-message` with `media_url` instead.
+        """
+        Send a swipeable carousel of 2 to 20 HTTPS media URLs to either a single
+        recipient (`number`) or an iMessage group (`group_id` or `numbers`). 1:1
+        carousels require a V2/V3 Mac line. Group carousels require a V3 Mac line
+        (`v3-*`). For sending a single image, use `/api/send-message` or
+        `/api/send-group-message` with `media_url` instead.
 
         Args:
-          from_number: Your Sendblue phone number in E.164 format (must be a V2/Mac Mini line)
+          from_number: Your Sendblue phone number in E.164 format (Mac line for 1:1; V3 Mac line for
+              group carousels)
 
           media_urls: Array of HTTPS image URLs to send as a carousel (2-20 items)
 
-          number: Recipient phone number in E.164 format
-
           content: Optional caption; formatting ranges index this exact text.
 
+          group_id: Existing group ID for a group carousel (requires a V3 Mac line; mutually
+              exclusive with `number`)
+
           metadata: Additional metadata to attach to the message
+
+          number: Recipient phone number in E.164 format for a 1:1 carousel (mutually exclusive
+              with `group_id`/`numbers`)
+
+          numbers: Array of recipient phone numbers in E.164 format for a group carousel (requires
+              a V3 Mac line; mutually exclusive with `number`)
 
           reply_to: Immediate parent of an iMessage inline reply. The target must belong to the same
               account, conversation, and sending line.
@@ -134,9 +145,11 @@ class SendCarouselResource(SyncAPIResource):
                 {
                     "from_number": from_number,
                     "media_urls": media_urls,
-                    "number": number,
                     "content": content,
+                    "group_id": group_id,
                     "metadata": metadata,
+                    "number": number,
+                    "numbers": numbers,
                     "reply_to": reply_to,
                     "seat_id": seat_id,
                     "send_style": send_style,
@@ -179,9 +192,11 @@ class AsyncSendCarouselResource(AsyncAPIResource):
         *,
         from_number: str,
         media_urls: SequenceNotStr[str],
-        number: str,
         content: str | Omit = omit,
+        group_id: str | Omit = omit,
         metadata: object | Omit = omit,
+        number: str | Omit = omit,
+        numbers: SequenceNotStr[str] | Omit = omit,
         reply_to: send_carousel_send_params.ReplyTo | Omit = omit,
         seat_id: str | Omit = omit,
         send_style: Literal[
@@ -210,22 +225,31 @@ class AsyncSendCarouselResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SendCarouselSendResponse:
-        """Send a carousel of images to a single recipient.
-
-        Requires a V2 (Mac Mini) line.
-        The carousel must contain between 2 and 20 HTTPS image URLs. For sending a
-        single image, use `/api/send-message` with `media_url` instead.
+        """
+        Send a swipeable carousel of 2 to 20 HTTPS media URLs to either a single
+        recipient (`number`) or an iMessage group (`group_id` or `numbers`). 1:1
+        carousels require a V2/V3 Mac line. Group carousels require a V3 Mac line
+        (`v3-*`). For sending a single image, use `/api/send-message` or
+        `/api/send-group-message` with `media_url` instead.
 
         Args:
-          from_number: Your Sendblue phone number in E.164 format (must be a V2/Mac Mini line)
+          from_number: Your Sendblue phone number in E.164 format (Mac line for 1:1; V3 Mac line for
+              group carousels)
 
           media_urls: Array of HTTPS image URLs to send as a carousel (2-20 items)
 
-          number: Recipient phone number in E.164 format
-
           content: Optional caption; formatting ranges index this exact text.
 
+          group_id: Existing group ID for a group carousel (requires a V3 Mac line; mutually
+              exclusive with `number`)
+
           metadata: Additional metadata to attach to the message
+
+          number: Recipient phone number in E.164 format for a 1:1 carousel (mutually exclusive
+              with `group_id`/`numbers`)
+
+          numbers: Array of recipient phone numbers in E.164 format for a group carousel (requires
+              a V3 Mac line; mutually exclusive with `number`)
 
           reply_to: Immediate parent of an iMessage inline reply. The target must belong to the same
               account, conversation, and sending line.
@@ -262,9 +286,11 @@ class AsyncSendCarouselResource(AsyncAPIResource):
                 {
                     "from_number": from_number,
                     "media_urls": media_urls,
-                    "number": number,
                     "content": content,
+                    "group_id": group_id,
                     "metadata": metadata,
+                    "number": number,
+                    "numbers": numbers,
                     "reply_to": reply_to,
                     "seat_id": seat_id,
                     "send_style": send_style,

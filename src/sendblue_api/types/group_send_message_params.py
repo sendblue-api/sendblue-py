@@ -12,9 +12,6 @@ __all__ = ["GroupSendMessageParams", "ReplyTo", "TextFormatting"]
 
 
 class GroupSendMessageParams(TypedDict, total=False):
-    content: Required[str]
-    """Message text content"""
-
     from_number: Required[str]
     """**REQUIRED** - The phone number to send from.
 
@@ -22,11 +19,20 @@ class GroupSendMessageParams(TypedDict, total=False):
     this parameter, the message will fail to send.
     """
 
+    content: str
+    """Message text content"""
+
     group_id: str
     """Unique identifier for an existing group"""
 
     media_url: str
-    """URL of media file to send"""
+    """URL of a single media file to send (mutually exclusive with `media_urls`)"""
+
+    media_urls: SequenceNotStr[str]
+    """
+    Array of 2–20 HTTPS media URLs to send as a single swipeable iMessage group
+    carousel (requires a V3 Mac line; mutually exclusive with `media_url`)
+    """
 
     numbers: SequenceNotStr[str]
     """Array of recipient phone numbers in E.164 format"""

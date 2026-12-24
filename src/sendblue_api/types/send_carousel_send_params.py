@@ -13,19 +13,37 @@ __all__ = ["SendCarouselSendParams", "ReplyTo", "TextFormatting"]
 
 class SendCarouselSendParams(TypedDict, total=False):
     from_number: Required[str]
-    """Your Sendblue phone number in E.164 format (must be a V2/Mac Mini line)"""
+    """
+    Your Sendblue phone number in E.164 format (Mac line for 1:1; V3 Mac line for
+    group carousels)
+    """
 
     media_urls: Required[SequenceNotStr[str]]
     """Array of HTTPS image URLs to send as a carousel (2-20 items)"""
 
-    number: Required[str]
-    """Recipient phone number in E.164 format"""
-
     content: str
     """Optional caption; formatting ranges index this exact text."""
 
+    group_id: str
+    """
+    Existing group ID for a group carousel (requires a V3 Mac line; mutually
+    exclusive with `number`)
+    """
+
     metadata: object
     """Additional metadata to attach to the message"""
+
+    number: str
+    """
+    Recipient phone number in E.164 format for a 1:1 carousel (mutually exclusive
+    with `group_id`/`numbers`)
+    """
+
+    numbers: SequenceNotStr[str]
+    """
+    Array of recipient phone numbers in E.164 format for a group carousel (requires
+    a V3 Mac line; mutually exclusive with `number`)
+    """
 
     reply_to: ReplyTo
     """Immediate parent of an iMessage inline reply.

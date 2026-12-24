@@ -27,7 +27,6 @@ class TestSendCarousel:
                 "https://example.com/image2.jpg",
                 "https://example.com/image3.jpg",
             ],
-            number="+19998887777",
         )
         assert_matches_type(SendCarouselSendResponse, send_carousel, path=["response"])
 
@@ -41,9 +40,11 @@ class TestSendCarousel:
                 "https://example.com/image2.jpg",
                 "https://example.com/image3.jpg",
             ],
-            number="+19998887777",
             content="content",
+            group_id="group_123456",
             metadata={},
+            number="+19998887777",
+            numbers=["+19998887777", "+18887776666"],
             reply_to={
                 "message_handle": "msg_parent123",
                 "part_index": 0,
@@ -72,7 +73,6 @@ class TestSendCarousel:
                 "https://example.com/image2.jpg",
                 "https://example.com/image3.jpg",
             ],
-            number="+19998887777",
         )
 
         assert response.is_closed is True
@@ -90,7 +90,6 @@ class TestSendCarousel:
                 "https://example.com/image2.jpg",
                 "https://example.com/image3.jpg",
             ],
-            number="+19998887777",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -116,7 +115,6 @@ class TestAsyncSendCarousel:
                 "https://example.com/image2.jpg",
                 "https://example.com/image3.jpg",
             ],
-            number="+19998887777",
         )
         assert_matches_type(SendCarouselSendResponse, send_carousel, path=["response"])
 
@@ -130,9 +128,11 @@ class TestAsyncSendCarousel:
                 "https://example.com/image2.jpg",
                 "https://example.com/image3.jpg",
             ],
-            number="+19998887777",
             content="content",
+            group_id="group_123456",
             metadata={},
+            number="+19998887777",
+            numbers=["+19998887777", "+18887776666"],
             reply_to={
                 "message_handle": "msg_parent123",
                 "part_index": 0,
@@ -161,7 +161,6 @@ class TestAsyncSendCarousel:
                 "https://example.com/image2.jpg",
                 "https://example.com/image3.jpg",
             ],
-            number="+19998887777",
         )
 
         assert response.is_closed is True
@@ -179,7 +178,6 @@ class TestAsyncSendCarousel:
                 "https://example.com/image2.jpg",
                 "https://example.com/image3.jpg",
             ],
-            number="+19998887777",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
