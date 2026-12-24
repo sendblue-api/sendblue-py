@@ -119,10 +119,11 @@ class GroupsResource(SyncAPIResource):
     def send_message(
         self,
         *,
-        content: str,
         from_number: str,
+        content: str | Omit = omit,
         group_id: str | Omit = omit,
         media_url: str | Omit = omit,
+        media_urls: SequenceNotStr[str] | Omit = omit,
         numbers: SequenceNotStr[str] | Omit = omit,
         reply_to: group_send_message_params.ReplyTo | Omit = omit,
         seat_id: str | Omit = omit,
@@ -136,18 +137,22 @@ class GroupsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MessageResponse:
         """
-        Send a message to a group of recipients (beta feature)
+        Send a text, single-media, or carousel (`media_urls`) message to a group of
+        recipients. Provide at least one of `content`, `media_url`, or `media_urls`.
 
         Args:
-          content: Message text content
-
           from_number: **REQUIRED** - The phone number to send from. Must be one of your registered
               Sendblue phone numbers in E.164 format. Without this parameter, the message will
               fail to send.
 
+          content: Message text content
+
           group_id: Unique identifier for an existing group
 
-          media_url: URL of media file to send
+          media_url: URL of a single media file to send (mutually exclusive with `media_urls`)
+
+          media_urls: Array of 2–20 HTTPS media URLs to send as a single swipeable iMessage group
+              carousel (requires a V3 Mac line; mutually exclusive with `media_url`)
 
           numbers: Array of recipient phone numbers in E.164 format
 
@@ -180,10 +185,11 @@ class GroupsResource(SyncAPIResource):
             "/api/send-group-message",
             body=maybe_transform(
                 {
-                    "content": content,
                     "from_number": from_number,
+                    "content": content,
                     "group_id": group_id,
                     "media_url": media_url,
+                    "media_urls": media_urls,
                     "numbers": numbers,
                     "reply_to": reply_to,
                     "seat_id": seat_id,
@@ -292,10 +298,11 @@ class AsyncGroupsResource(AsyncAPIResource):
     async def send_message(
         self,
         *,
-        content: str,
         from_number: str,
+        content: str | Omit = omit,
         group_id: str | Omit = omit,
         media_url: str | Omit = omit,
+        media_urls: SequenceNotStr[str] | Omit = omit,
         numbers: SequenceNotStr[str] | Omit = omit,
         reply_to: group_send_message_params.ReplyTo | Omit = omit,
         seat_id: str | Omit = omit,
@@ -309,18 +316,22 @@ class AsyncGroupsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MessageResponse:
         """
-        Send a message to a group of recipients (beta feature)
+        Send a text, single-media, or carousel (`media_urls`) message to a group of
+        recipients. Provide at least one of `content`, `media_url`, or `media_urls`.
 
         Args:
-          content: Message text content
-
           from_number: **REQUIRED** - The phone number to send from. Must be one of your registered
               Sendblue phone numbers in E.164 format. Without this parameter, the message will
               fail to send.
 
+          content: Message text content
+
           group_id: Unique identifier for an existing group
 
-          media_url: URL of media file to send
+          media_url: URL of a single media file to send (mutually exclusive with `media_urls`)
+
+          media_urls: Array of 2–20 HTTPS media URLs to send as a single swipeable iMessage group
+              carousel (requires a V3 Mac line; mutually exclusive with `media_url`)
 
           numbers: Array of recipient phone numbers in E.164 format
 
@@ -353,10 +364,11 @@ class AsyncGroupsResource(AsyncAPIResource):
             "/api/send-group-message",
             body=await async_maybe_transform(
                 {
-                    "content": content,
                     "from_number": from_number,
+                    "content": content,
                     "group_id": group_id,
                     "media_url": media_url,
+                    "media_urls": media_urls,
                     "numbers": numbers,
                     "reply_to": reply_to,
                     "seat_id": seat_id,

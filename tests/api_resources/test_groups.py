@@ -72,7 +72,6 @@ class TestGroups:
     @parametrize
     def test_method_send_message(self, client: SendblueAPI) -> None:
         group = client.groups.send_message(
-            content="Hello, everyone!",
             from_number="+19998887777",
         )
         assert_matches_type(MessageResponse, group, path=["response"])
@@ -81,10 +80,11 @@ class TestGroups:
     @parametrize
     def test_method_send_message_with_all_params(self, client: SendblueAPI) -> None:
         group = client.groups.send_message(
-            content="Hello, everyone!",
             from_number="+19998887777",
+            content="Hello, everyone!",
             group_id="group_123456",
             media_url="https://example.com/image.jpg",
+            media_urls=["https://example.com/image1.jpg", "https://example.com/image2.jpg"],
             numbers=["+19998887777", "+18887776666"],
             reply_to={
                 "message_handle": "msg_parent123",
@@ -106,7 +106,6 @@ class TestGroups:
     @parametrize
     def test_raw_response_send_message(self, client: SendblueAPI) -> None:
         response = client.groups.with_raw_response.send_message(
-            content="Hello, everyone!",
             from_number="+19998887777",
         )
 
@@ -119,7 +118,6 @@ class TestGroups:
     @parametrize
     def test_streaming_response_send_message(self, client: SendblueAPI) -> None:
         with client.groups.with_streaming_response.send_message(
-            content="Hello, everyone!",
             from_number="+19998887777",
         ) as response:
             assert not response.is_closed
@@ -191,7 +189,6 @@ class TestAsyncGroups:
     @parametrize
     async def test_method_send_message(self, async_client: AsyncSendblueAPI) -> None:
         group = await async_client.groups.send_message(
-            content="Hello, everyone!",
             from_number="+19998887777",
         )
         assert_matches_type(MessageResponse, group, path=["response"])
@@ -200,10 +197,11 @@ class TestAsyncGroups:
     @parametrize
     async def test_method_send_message_with_all_params(self, async_client: AsyncSendblueAPI) -> None:
         group = await async_client.groups.send_message(
-            content="Hello, everyone!",
             from_number="+19998887777",
+            content="Hello, everyone!",
             group_id="group_123456",
             media_url="https://example.com/image.jpg",
+            media_urls=["https://example.com/image1.jpg", "https://example.com/image2.jpg"],
             numbers=["+19998887777", "+18887776666"],
             reply_to={
                 "message_handle": "msg_parent123",
@@ -225,7 +223,6 @@ class TestAsyncGroups:
     @parametrize
     async def test_raw_response_send_message(self, async_client: AsyncSendblueAPI) -> None:
         response = await async_client.groups.with_raw_response.send_message(
-            content="Hello, everyone!",
             from_number="+19998887777",
         )
 
@@ -238,7 +235,6 @@ class TestAsyncGroups:
     @parametrize
     async def test_streaming_response_send_message(self, async_client: AsyncSendblueAPI) -> None:
         async with async_client.groups.with_streaming_response.send_message(
-            content="Hello, everyone!",
             from_number="+19998887777",
         ) as response:
             assert not response.is_closed
