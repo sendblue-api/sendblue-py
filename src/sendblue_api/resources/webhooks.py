@@ -65,6 +65,7 @@ class WebhooksResource(SyncAPIResource):
             "contact_profile",
             "voice_memo_transcription",
             "contact_created",
+            "seat_created",
             "verify",
         ]
         | Omit = omit,
@@ -208,6 +209,7 @@ class WebhooksResource(SyncAPIResource):
             "contact_profile",
             "voice_memo_transcription",
             "contact_created",
+            "seat_created",
             "verify",
         ]
         | Omit = omit,
@@ -292,6 +294,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
             "contact_profile",
             "voice_memo_transcription",
             "contact_created",
+            "seat_created",
             "verify",
         ]
         | Omit = omit,
@@ -435,6 +438,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
             "contact_profile",
             "voice_memo_transcription",
             "contact_created",
+            "seat_created",
             "verify",
         ]
         | Omit = omit,

@@ -26,6 +26,7 @@ class AccountEvent(BaseModel):
         "line.status.changed",
         "line.blocked",
         "contact.created",
+        "seat.created",
         "verification.approved",
         "verification.expired",
         "verification.canceled",
