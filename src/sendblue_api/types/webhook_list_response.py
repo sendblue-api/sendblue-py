@@ -20,6 +20,7 @@ __all__ = [
     "WebhooksLineBlocked",
     "WebhooksOutbound",
     "WebhooksReceive",
+    "WebhooksSeatCreated",
     "WebhooksTypingIndicator",
     "WebhooksVerify",
     "WebhooksVoiceMemoTranscription",
@@ -42,6 +43,8 @@ WebhooksLineBlocked: TypeAlias = Union[str, WebhookConfiguration]
 WebhooksOutbound: TypeAlias = Union[str, WebhookConfiguration]
 
 WebhooksReceive: TypeAlias = Union[str, WebhookConfiguration]
+
+WebhooksSeatCreated: TypeAlias = Union[str, WebhookConfiguration]
 
 WebhooksTypingIndicator: TypeAlias = Union[str, WebhookConfiguration]
 
@@ -83,6 +86,9 @@ class Webhooks(BaseModel):
 
     receive: Optional[List[WebhooksReceive]] = None
     """Webhooks for inbound message events"""
+
+    seat_created: Optional[List[WebhooksSeatCreated]] = None
+    """Webhooks for seat created events"""
 
     secret: Optional[str] = None
     """

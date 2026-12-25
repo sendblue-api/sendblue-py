@@ -21,6 +21,7 @@ __all__ = [
     "WebhooksLineBlocked",
     "WebhooksOutbound",
     "WebhooksReceive",
+    "WebhooksSeatCreated",
     "WebhooksTypingIndicator",
     "WebhooksVerify",
     "WebhooksVoiceMemoTranscription",
@@ -58,6 +59,8 @@ WebhooksLineBlocked: TypeAlias = Union[str, WebhookConfigurationParam]
 WebhooksOutbound: TypeAlias = Union[str, WebhookConfigurationParam]
 
 WebhooksReceive: TypeAlias = Union[str, WebhookConfigurationParam]
+
+WebhooksSeatCreated: TypeAlias = Union[str, WebhookConfigurationParam]
 
 WebhooksTypingIndicator: TypeAlias = Union[str, WebhookConfigurationParam]
 
@@ -99,6 +102,9 @@ class Webhooks(TypedDict, total=False):
 
     receive: SequenceNotStr[WebhooksReceive]
     """Webhooks for inbound message events"""
+
+    seat_created: SequenceNotStr[WebhooksSeatCreated]
+    """Webhooks for seat created events"""
 
     secret: str
     """
