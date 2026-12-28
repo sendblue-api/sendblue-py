@@ -15,6 +15,7 @@ __all__ = [
     "WebhooksCallLog",
     "WebhooksContactCreated",
     "WebhooksContactProfile",
+    "WebhooksDataDeletionCompleted",
     "WebhooksInboundCall",
     "WebhooksLineAssigned",
     "WebhooksLineBlocked",
@@ -33,6 +34,8 @@ WebhooksCallLog: TypeAlias = Union[str, WebhookConfiguration]
 WebhooksContactCreated: TypeAlias = Union[str, WebhookConfiguration]
 
 WebhooksContactProfile: TypeAlias = Union[str, WebhookConfiguration]
+
+WebhooksDataDeletionCompleted: TypeAlias = Union[str, WebhookConfiguration]
 
 WebhooksInboundCall: TypeAlias = Union[str, WebhookConfiguration]
 
@@ -68,6 +71,14 @@ class Webhooks(BaseModel):
 
     contact_profile: Optional[List[WebhooksContactProfile]] = None
     """Webhooks for durable contact-profile publication completion and failure events"""
+
+    data_deletion_completed: Optional[List[WebhooksDataDeletionCompleted]] = None
+    """
+    Signed confirmation that a deletion request's in-scope data was deleted and
+    verified. Every destination must be signed by a per-URL secret, globalSecret or
+    secret; a save that drops the account secret a destination relied on keeps that
+    destination signed with it. Deduplicate by event_id.
+    """
 
     global_secret: Optional[str] = FieldInfo(alias="globalSecret", default=None)
     """Signing fallback when a destination has no secret"""

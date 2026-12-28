@@ -33,6 +33,7 @@ class WebhookCreateParams(TypedDict, total=False):
         "contact_created",
         "seat_created",
         "verify",
+        "data_deletion_completed",
     ]
     """Type of webhook to add"""
 
