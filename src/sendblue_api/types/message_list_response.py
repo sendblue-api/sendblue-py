@@ -64,7 +64,8 @@ class DataReplyTo(BaseModel):
     """Immediate parent of an iMessage inline reply.
 
     The target must belong to the same
-    account, conversation, and sending line.
+    account, conversation, and sending line. In a group, any of your V3 Mac lines that is
+    a member can also reply to a message another of your lines received.
     """
 
     message_handle: str
@@ -211,7 +212,9 @@ class Data(BaseModel):
     reply_to: Optional[DataReplyTo] = None
     """Immediate parent of an iMessage inline reply.
 
-    The target must belong to the same account, conversation, and sending line.
+    The target must belong to the same account, conversation, and sending line. In a
+    group, any of your V3 Mac lines that is a member can also reply to a message
+    another of your lines received.
     """
 
     seat_id: Optional[str] = None
