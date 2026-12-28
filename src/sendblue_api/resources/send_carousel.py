@@ -111,7 +111,8 @@ class SendCarouselResource(SyncAPIResource):
               a V3 Mac line; mutually exclusive with `number`)
 
           reply_to: Immediate parent of an iMessage inline reply. The target must belong to the same
-              account, conversation, and sending line.
+              account, conversation, and sending line. In a group, any of your V3 Mac lines
+              that is a member can also reply to a message another of your lines received.
 
           seat_id: Optional. Identifies the seat (user) sending the carousel so it is attributed to
               a specific rep. Accepts either the seat UUID or the Firebase Auth subject. When
@@ -252,7 +253,8 @@ class AsyncSendCarouselResource(AsyncAPIResource):
               a V3 Mac line; mutually exclusive with `number`)
 
           reply_to: Immediate parent of an iMessage inline reply. The target must belong to the same
-              account, conversation, and sending line.
+              account, conversation, and sending line. In a group, any of your V3 Mac lines
+              that is a member can also reply to a message another of your lines received.
 
           seat_id: Optional. Identifies the seat (user) sending the carousel so it is attributed to
               a specific rep. Accepts either the seat UUID or the Firebase Auth subject. When
