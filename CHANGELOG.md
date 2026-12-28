@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.36.10](https://github.com/sendblue-api/sendblue-py/compare/v1.36.9...v1.36.10) (2026-12-28)
+
+
+### Bug Fixes
+
+* regenerate clients from source cb3da94532a9 ([629d3d1](https://github.com/sendblue-api/sendblue-py/commit/629d3d1c9f37689eb5b8fd37b527cc6023154ec6))
+
 ## [1.36.9](https://github.com/sendblue-api/sendblue-py/compare/v1.36.8...v1.36.9) (2026-12-25)
 
 
