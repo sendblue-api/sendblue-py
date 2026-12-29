@@ -164,8 +164,9 @@ class ReplyTo(BaseModel):
     """Immediate parent of an iMessage inline reply.
 
     The target must belong to the same
-    account, conversation, and sending line. In a group, any of your V3 Mac lines that is
-    a member can also reply to a message another of your lines received.
+    account, conversation, and sending line. In a group, any of your lines that is a member
+    can also reply to a message another of your lines received or sent. Wait until a
+    message you sent has status `SENT` or `DELIVERED` before you reply to it.
     """
 
     message_handle: str
@@ -295,8 +296,9 @@ class MessageResponse(BaseModel):
     """Immediate parent of an iMessage inline reply.
 
     The target must belong to the same account, conversation, and sending line. In a
-    group, any of your V3 Mac lines that is a member can also reply to a message
-    another of your lines received.
+    group, any of your lines that is a member can also reply to a message another of
+    your lines received or sent. Wait until a message you sent has status `SENT` or
+    `DELIVERED` before you reply to it.
     """
 
     seat_id: Optional[str] = None

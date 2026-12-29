@@ -157,8 +157,10 @@ class GroupsResource(SyncAPIResource):
           numbers: Array of recipient phone numbers in E.164 format
 
           reply_to: Immediate parent of an iMessage inline reply. The target must belong to the same
-              account, conversation, and sending line. In a group, any of your V3 Mac lines
-              that is a member can also reply to a message another of your lines received.
+              account, conversation, and sending line. In a group, any of your lines that is a
+              member can also reply to a message another of your lines received or sent. Wait
+              until a message you sent has status `SENT` or `DELIVERED` before you reply to
+              it.
 
           seat_id: Optional. Identifies the seat (user) sending the group message so it is
               attributed to a specific rep. Accepts either the seat UUID or the Firebase Auth
@@ -337,8 +339,10 @@ class AsyncGroupsResource(AsyncAPIResource):
           numbers: Array of recipient phone numbers in E.164 format
 
           reply_to: Immediate parent of an iMessage inline reply. The target must belong to the same
-              account, conversation, and sending line. In a group, any of your V3 Mac lines
-              that is a member can also reply to a message another of your lines received.
+              account, conversation, and sending line. In a group, any of your lines that is a
+              member can also reply to a message another of your lines received or sent. Wait
+              until a message you sent has status `SENT` or `DELIVERED` before you reply to
+              it.
 
           seat_id: Optional. Identifies the seat (user) sending the group message so it is
               attributed to a specific rep. Accepts either the seat UUID or the Firebase Auth
